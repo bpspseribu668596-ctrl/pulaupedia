@@ -1,0 +1,16 @@
+node_modules
+.next
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+database/arsip
+database/pulped_pgadmin4(lokal).sql
+database/pulped_supabase(web).sql
+docker
+*.zip
+*.md
+Dockerfile
+docker-compose.yml
+.dockerignore

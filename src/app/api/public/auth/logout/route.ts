@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { isCookieSecure } from '@/lib/cookie-secure';
 
 export async function POST() {
   const response = NextResponse.json(
@@ -9,7 +10,7 @@ export async function POST() {
   // Clear session cookie
   response.cookies.set('admin-session', '', {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
+    secure: isCookieSecure(),
     sameSite: 'lax',
     maxAge: 0,
     path: '/',

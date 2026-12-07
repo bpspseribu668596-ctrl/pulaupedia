@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers';
 import { NextRequest } from 'next/server';
 import crypto from 'crypto';
+import { isCookieSecure } from '@/lib/cookie-secure';
 import {
   getFasihSessionWithUser,
   createFasihSession,
@@ -24,7 +25,7 @@ export async function setFasihSessionCookie(token: string): Promise<void> {
   const cookieStore = await cookies();
   cookieStore.set(FASIH_SESSION_COOKIE, token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
+    secure: isCookieSecure(),
     sameSite: 'lax',
     maxAge: SESSION_DURATION_HOURS * 60 * 60,
     path: '/',
@@ -35,7 +36,7 @@ export async function clearFasihSessionCookie(): Promise<void> {
   const cookieStore = await cookies();
   cookieStore.set(FASIH_SESSION_COOKIE, '', {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
+    secure: isCookieSecure(),
     sameSite: 'lax',
     maxAge: 0,
     path: '/',
