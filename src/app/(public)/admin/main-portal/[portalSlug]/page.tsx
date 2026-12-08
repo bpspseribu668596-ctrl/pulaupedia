@@ -288,10 +288,10 @@ export default function AdminPortalItemsPage({
         {/* Breadcrumb + admin badge */}
         <div className="absolute top-4 left-6 md:left-8 z-20 flex items-center gap-3">
           <Link
-            href="/admin/main-portal"
+            href="/admin/landing-page#section-main-portal"
             className="flex items-center gap-1 text-white/60 hover:text-white text-xs transition-colors"
           >
-            <ChevronLeft className="w-3.5 h-3.5" /> Main Portal
+            <ChevronLeft className="w-3.5 h-3.5" /> Landing Page
           </Link>
           <span className="text-white/30 text-xs">/</span>
           <span className="text-white/80 text-xs font-medium truncate max-w-[140px]">

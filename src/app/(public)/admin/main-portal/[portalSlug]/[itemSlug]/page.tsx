@@ -237,8 +237,8 @@ export default function AdminItemDocumentsPage({
 
         {/* Breadcrumb 3 level */}
         <div className="absolute top-4 left-6 md:left-8 z-20 flex items-center gap-1.5 flex-wrap">
-          <Link href="/admin/main-portal" className="text-white/50 hover:text-white text-xs transition-colors">
-            Main Portal
+          <Link href="/admin/landing-page#section-main-portal" className="text-white/50 hover:text-white text-xs transition-colors">
+            Landing Page
           </Link>
           <span className="text-white/30 text-xs">/</span>
           <Link href={`/admin/main-portal/${portalSlug}`} className="text-white/50 hover:text-white text-xs transition-colors truncate max-w-[100px]">

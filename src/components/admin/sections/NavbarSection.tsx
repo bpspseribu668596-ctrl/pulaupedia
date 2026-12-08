@@ -19,7 +19,7 @@ interface NavbarConfig {
 
 const defaultData: NavbarConfig = { logo: '', logoAlt: 'Pulau Pedia Logo', brandName: 'PULAU PEDIA' };
 
-export default function AdminNavbarPage() {
+export function NavbarSection() {
   const [navbarData, setNavbarData] = useState<NavbarConfig>(defaultData);
   const [isSaving, setIsSaving] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -105,7 +105,7 @@ export default function AdminNavbarPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Toast */}
       {toast && (
         <div className={`fixed top-4 right-4 z-[100] flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-sm font-medium animate-in slide-in-from-top-2 ${
@@ -116,22 +116,14 @@ export default function AdminNavbarPage() {
         </div>
       )}
 
-      {/* Page header */}
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div>
-            <h1 className="text-xl font-bold text-gray-900">Navbar Settings</h1>
-            <p className="text-sm text-gray-500">Konfigurasi logo dan nama brand di navigation bar</p>
-          </div>
-        </div>
-        <div className="flex gap-2 shrink-0">
-          <Button variant="outline" size="sm" onClick={handleReset} disabled={isSaving} className="gap-1.5 text-xs">
-            <RotateCcw className="w-3.5 h-3.5" /> Reset
-          </Button>
-          <Button size="sm" onClick={openDialog} className="gap-1.5 bg-[#D83F3F] hover:bg-[#c03535] text-white text-xs">
-            <Edit2 className="w-3.5 h-3.5" /> Edit
-          </Button>
-        </div>
+      {/* Action bar */}
+      <div className="flex justify-end gap-2">
+        <Button variant="outline" size="sm" onClick={handleReset} disabled={isSaving} className="gap-1.5 text-xs">
+          <RotateCcw className="w-3.5 h-3.5" /> Reset
+        </Button>
+        <Button size="sm" onClick={openDialog} className="gap-1.5 bg-[#D83F3F] hover:bg-[#c03535] text-white text-xs">
+          <Edit2 className="w-3.5 h-3.5" /> Edit
+        </Button>
       </div>
 
       {/* Preview card */}

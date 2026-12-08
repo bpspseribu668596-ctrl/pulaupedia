@@ -375,14 +375,14 @@ export default function Home() {
 
       {/* Admin shortcut — selalu muncul, login dulu kalau belum */}
       <Link
-        href={isAdmin ? "/admin/main-portal" : "/login"}
+        href={isAdmin ? "/admin/landing-page" : "/login"}
         className="fixed bottom-6 right-6 z-50 group flex items-center gap-2.5 pl-3 pr-4 py-2.5 rounded-2xl text-white text-xs font-semibold shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
         style={{ background: "linear-gradient(135deg, #1a1a1a 0%, #333333 100%)" }}
       >
         <span className="flex items-center justify-center w-6 h-6 rounded-lg bg-white/15 group-hover:bg-white/25 transition-colors shrink-0">
           <Settings className="w-3.5 h-3.5 group-hover:rotate-45 transition-transform duration-300" />
         </span>
-        <span>Kelola Portal</span>
+        <span>Kelola Landing Page</span>
         <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${isAdmin ? "bg-emerald-400 animate-pulse" : "bg-gray-400"}`} />
       </Link>
 

@@ -24,7 +24,7 @@ const defaultData: HeaderData = {
   backgroundImage: "",
 };
 
-export default function AdminHeaderPage() {
+export function HeaderSection() {
   const [headerData, setHeaderData] = useState<HeaderData>(defaultData);
   const [isSaving, setIsSaving] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -111,7 +111,7 @@ export default function AdminHeaderPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Toast */}
       {toast && (
         <div className={`fixed top-4 right-4 z-[100] flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-sm font-medium animate-in slide-in-from-top-2 ${
@@ -122,22 +122,14 @@ export default function AdminHeaderPage() {
         </div>
       )}
 
-      {/* Page header */}
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div>
-            <h1 className="text-xl font-bold text-gray-900">Header Settings</h1>
-            <p className="text-sm text-gray-500">Atur judul, subtitle, dan background halaman utama</p>
-          </div>
-        </div>
-        <div className="flex gap-2 shrink-0">
-          <Button variant="outline" size="sm" onClick={handleReset} disabled={isSaving} className="gap-1.5 text-xs">
-            <RotateCcw className="w-3.5 h-3.5" /> Reset
-          </Button>
-          <Button size="sm" onClick={openDialog} className="gap-1.5 bg-[#D83F3F] hover:bg-[#c03535] text-white text-xs">
-            <Edit2 className="w-3.5 h-3.5" /> Edit
-          </Button>
-        </div>
+      {/* Action bar */}
+      <div className="flex justify-end gap-2">
+        <Button variant="outline" size="sm" onClick={handleReset} disabled={isSaving} className="gap-1.5 text-xs">
+          <RotateCcw className="w-3.5 h-3.5" /> Reset
+        </Button>
+        <Button size="sm" onClick={openDialog} className="gap-1.5 bg-[#D83F3F] hover:bg-[#c03535] text-white text-xs">
+          <Edit2 className="w-3.5 h-3.5" /> Edit
+        </Button>
       </div>
 
       {/* Preview card */}
@@ -153,9 +145,9 @@ export default function AdminHeaderPage() {
             <div className="absolute inset-0 bg-gradient-to-b from-[#333333]/80 via-[#333333]/70 to-[#333333]/60" />
             <div className="absolute bottom-0 left-0 right-0 border-b-4 border-[#D83F3F]" />
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 gap-2">
-              <h2 className="text-white text-3xl md:text-4xl font-bold tracking-wide drop-shadow-xl">
+              <h3 className="text-white text-3xl md:text-4xl font-bold tracking-wide drop-shadow-xl">
                 {headerData.title}
-              </h2>
+              </h3>
               <p className="text-white/80 text-sm max-w-lg">{headerData.subtitle}</p>
             </div>
             <div className="absolute top-3 right-3">

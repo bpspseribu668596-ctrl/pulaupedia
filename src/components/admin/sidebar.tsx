@@ -7,11 +7,7 @@ import { useSidebarState } from "@/components/sidebar-context";
 import {
   LayoutDashboard,
   Bell,
-  Image,
-  Settings,
-  FileText,
-  Grid3x3,
-  Package,
+  Layout,
   LogOut,
   ChevronUp,
   User,
@@ -19,12 +15,8 @@ import {
 
 const navItems = [
   { title: "Dashboard",    url: "/admin",              icon: LayoutDashboard },
+  { title: "Landing Page", url: "/admin/landing-page", icon: Layout },
   { title: "Announcement", url: "/admin/announcement", icon: Bell },
-  { title: "Header",       url: "/admin/header",       icon: Image },
-  { title: "Navbar",       url: "/admin/navbar",       icon: Settings },
-  { title: "Footer",       url: "/admin/footer",       icon: FileText },
-  { title: "Main Portal",  url: "/admin/main-portal",  icon: Grid3x3 },
-  { title: "Services",     url: "/admin/services",     icon: Package },
 ];
 
 export function AdminSidebar() {

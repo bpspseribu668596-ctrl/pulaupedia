@@ -6,7 +6,7 @@ import {
   Plus, Trash2, Edit2, X, Save, Upload, ImageIcon,
   AlertCircle, CheckCircle2, Loader2, BookOpen, Archive, FileText,
   Package, Laptop, DollarSign, BarChart3, Award, FileSpreadsheet,
-  Megaphone, ShoppingCart, Users, ChevronRight, Settings,
+  Megaphone, ShoppingCart, Users, ChevronRight,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -43,7 +43,7 @@ const iconOptions = [
   { label: "FileSpreadsheet", value: "FileSpreadsheet", Icon: FileSpreadsheet },
   { label: "Megaphone",       value: "Megaphone",       Icon: Megaphone },
   { label: "ShoppingCart",    value: "ShoppingCart",    Icon: ShoppingCart },
-  { label: "Users",           value: "Users",           Icon: Users },
+  { label: "Users",           value: "Users",          Icon: Users },
 ];
 
 const getIcon = (name: string) =>
@@ -57,9 +57,9 @@ const emptyPortal: Omit<Portal, "id"> = {
   href: "", sortOrder: 0, isActive: true,
 };
 
-// ─── Page ─────────────────────────────────────────────────────────────────────
+// ─── Section ──────────────────────────────────────────────────────────────────
 
-export default function AdminMainPortalPage() {
+export function MainPortalSection() {
   const [portals, setPortals] = useState<Portal[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
@@ -71,7 +71,6 @@ export default function AdminMainPortalPage() {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [form, setForm] = useState<Omit<Portal, "id"> & { id?: number }>(emptyPortal);
 
-  // Confirm dialog state
   const [confirmDelete, setConfirmDelete] = useState<{ id: number; name: string } | null>(null);
 
   const showToast = (msg: string, type: "success" | "error") => {
@@ -176,7 +175,7 @@ export default function AdminMainPortalPage() {
   // ── Render ────────────────────────────────────────────────────────────────
 
   return (
-    <div className="min-h-screen flex flex-col -m-6 md:-m-8">
+    <div className="rounded-2xl overflow-hidden border border-gray-100 shadow-sm bg-white">
 
       {/* Toast */}
       {toast && (
@@ -190,74 +189,42 @@ export default function AdminMainPortalPage() {
         </div>
       )}
 
-      {/* ── Hero Header ─────────────────────────────────────────── */}
-      <header className="relative h-48 flex items-center border-b-4 border-[#D83F3F] overflow-hidden shrink-0">
-        <div className="absolute inset-0 bg-[#333333]" />
-        <div
-          className="absolute inset-0 pointer-events-none opacity-[0.06]"
-          style={{ backgroundImage: "radial-gradient(circle, white 1px, transparent 1px)", backgroundSize: "20px 20px" }}
-        />
-        <div className="relative z-10 w-full px-6 md:px-8 flex items-center justify-between gap-4">
-          <div>
-            {/* Admin mode badge */}
-            <div className="flex items-center gap-2 mb-2">
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold text-[#D83F3F] bg-[#D83F3F]/15 border border-[#D83F3F]/30 px-2 py-0.5 rounded-full uppercase tracking-wider">
-                <Settings className="w-3 h-3" /> Mode Admin
-              </span>
-            </div>
-            <h1 className="text-white text-3xl sm:text-4xl font-bold tracking-wide drop-shadow-xl">
-              MAIN PORTAL
-            </h1>
-            <p className="text-white/70 text-sm mt-1">
-              Kelola portal yang tampil di halaman beranda
-            </p>
-          </div>
-          <button
-            onClick={openAdd}
-            className="shrink-0 flex items-center gap-1.5 h-10 px-5 rounded-xl bg-[#D83F3F] hover:bg-[#c03535] text-white text-sm font-semibold transition-colors cursor-pointer"
-          >
-            <Plus className="w-4 h-4" /> Tambah Portal
-          </button>
-        </div>
-      </header>
-
       {/* ── Stats Bar ───────────────────────────────────────────── */}
-      <div className="bg-white shadow-sm border-b border-gray-100 shrink-0">
-        <div className="px-6 md:px-8">
-          <div className="grid grid-cols-3 divide-x divide-gray-100">
-            {[
-              { value: isLoading ? "—" : portals.length, label: "Total Portal" },
-              { value: isLoading ? "—" : portals.filter((p) => p.isActive).length, label: "Portal Aktif" },
-              { value: isLoading ? "—" : portals.reduce((a, p) => a + (p.itemCount ?? 0), 0), label: "Total Item" },
-            ].map((s, i) => (
-              <div key={i} className="flex flex-col items-center justify-center py-4 sm:py-5 px-2">
-                <span className="text-xl sm:text-2xl font-bold text-[#D83F3F]">{s.value}</span>
-                <span className="text-[10px] sm:text-xs text-gray-500 mt-0.5 text-center">{s.label}</span>
-              </div>
-            ))}
-          </div>
+      <div className="bg-white border-b border-gray-100">
+        <div className="grid grid-cols-3 divide-x divide-gray-100">
+          {[
+            { value: isLoading ? "—" : portals.length, label: "Total Portal" },
+            { value: isLoading ? "—" : portals.filter((p) => p.isActive).length, label: "Portal Aktif" },
+            { value: isLoading ? "—" : portals.reduce((a, p) => a + (p.itemCount ?? 0), 0), label: "Total Item" },
+          ].map((s, i) => (
+            <div key={i} className="flex flex-col items-center justify-center py-4 px-2">
+              <span className="text-xl sm:text-2xl font-bold text-[#D83F3F]">{s.value}</span>
+              <span className="text-[10px] sm:text-xs text-gray-500 mt-0.5 text-center">{s.label}</span>
+            </div>
+          ))}
         </div>
-      </div>
-
-      {/* ── Wave Divider ────────────────────────────────────────── */}
-      <div className="bg-white overflow-hidden leading-none shrink-0">
-        <svg viewBox="0 0 1440 48" xmlns="http://www.w3.org/2000/svg" className="block w-full" preserveAspectRatio="none" style={{ height: "48px" }}>
-          <path d="M0,0 C360,48 1080,48 1440,0 L1440,48 L0,48 Z" fill="#D83F3F" />
-        </svg>
       </div>
 
       {/* ── Portal Cards Section ─────────────────────────────────── */}
-      <section className="bg-[#D83F3F] py-10 sm:py-14 relative overflow-hidden flex-1">
+      <section className="bg-[#D83F3F] py-8 sm:py-10 relative overflow-hidden">
         <div
           className="absolute inset-0 pointer-events-none opacity-[0.04]"
           style={{ backgroundImage: "radial-gradient(circle, white 1px, transparent 1px)", backgroundSize: "24px 24px" }}
         />
-        <div className="px-6 md:px-8 relative z-10">
+        <div className="px-4 sm:px-6 relative z-10">
 
-          {/* Section heading */}
-          <div className="text-center mb-8 sm:mb-10">
-            <h2 className="text-white text-2xl sm:text-3xl font-bold mb-1">Daftar Portal</h2>
-            <p className="text-white/70 text-sm">Klik "Kelola Item" untuk mengelola isi portal</p>
+          {/* Section heading + Tambah */}
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+            <div className="text-center sm:text-left">
+              <h3 className="text-white text-lg sm:text-xl font-bold">Daftar Portal</h3>
+              <p className="text-white/70 text-xs">Klik "Kelola Item" untuk mengelola isi portal</p>
+            </div>
+            <button
+              onClick={openAdd}
+              className="shrink-0 mx-auto sm:mx-0 flex items-center gap-1.5 h-9 px-4 rounded-xl bg-white text-[#D83F3F] text-sm font-semibold hover:bg-gray-50 transition-colors cursor-pointer"
+            >
+              <Plus className="w-4 h-4" /> Tambah Portal
+            </button>
           </div>
 
           {/* Skeleton */}
@@ -339,9 +306,9 @@ export default function AdminMainPortalPage() {
 
                     {/* Info */}
                     <div className="text-center min-w-0 w-full">
-                      <h3 className="text-[#111111] text-xs sm:text-sm font-bold leading-tight break-words line-clamp-2">
+                      <h4 className="text-[#111111] text-xs sm:text-sm font-bold leading-tight break-words line-clamp-2">
                         {portal.name}
-                      </h3>
+                      </h4>
                       <p className="text-gray-400 text-[10px] sm:text-xs leading-relaxed mt-1 line-clamp-2">
                         {portal.description}
                       </p>
@@ -364,13 +331,6 @@ export default function AdminMainPortalPage() {
           )}
         </div>
       </section>
-
-      {/* ── Wave Divider (bawah) ─────────────────────────────────── */}
-      <div className="overflow-hidden leading-none shrink-0" style={{ background: "rgb(249,250,251)" }}>
-        <svg viewBox="0 0 1440 48" xmlns="http://www.w3.org/2000/svg" className="block w-full" preserveAspectRatio="none" style={{ height: "48px" }}>
-          <path d="M0,48 C360,0 1080,0 1440,48 L1440,0 L0,0 Z" fill="#D83F3F" />
-        </svg>
-      </div>
 
       {/* ── Modal Dialog ──────────────────────────────────────────── */}
       {dialogMode && (

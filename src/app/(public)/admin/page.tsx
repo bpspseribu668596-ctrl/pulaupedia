@@ -3,51 +3,23 @@
 import Link from "next/link";
 import {
   Bell,
-  Image,
-  Settings,
-  Grid3x3,
-  Package,
   Layout,
   ArrowRight,
-  FileText,
+  Settings,
 } from "lucide-react";
 
 const menuItems = [
+  {
+    title: "Landing Page",
+    description: "Kelola seluruh bagian halaman depan: navbar, header, main portal, services, dan footer — urut sesuai tampilan publik.",
+    href: "/admin/landing-page",
+    icon: Layout,
+  },
   {
     title: "Announcement",
     description: "Kelola pengumuman dan berita penting yang ditampilkan di halaman utama.",
     href: "/admin/announcement",
     icon: Bell,
-  },
-  {
-    title: "Header",
-    description: "Atur judul, subtitle, dan background image header halaman utama.",
-    href: "/admin/header",
-    icon: Image,
-  },
-  {
-    title: "Navbar",
-    description: "Konfigurasi logo dan nama brand yang muncul di navigation bar.",
-    href: "/admin/navbar",
-    icon: Layout,
-  },
-  {
-    title: "Footer",
-    description: "Atur informasi perusahaan, alamat, kontak, dan tautan di footer.",
-    href: "/admin/footer",
-    icon: FileText,
-  },
-  {
-    title: "Main Portal",
-    description: "Kelola portal utama dan sub-item yang tampil di halaman beranda.",
-    href: "/admin/main-portal",
-    icon: Grid3x3,
-  },
-  {
-    title: "Services",
-    description: "Tambah dan kelola layanan digital BPS yang ditampilkan di beranda.",
-    href: "/admin/services",
-    icon: Package,
   },
 ];
 
@@ -63,7 +35,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* Stats strip — icon kecil dengan brand accent */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div className="grid grid-cols-2 gap-3">
         {menuItems.map((item) => {
           const Icon = item.icon;
           return (
@@ -87,7 +59,7 @@ export default function AdminDashboard() {
         <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">
           Menu Pengelolaan
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {menuItems.map((item) => {
             const Icon = item.icon;
             return (

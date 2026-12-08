@@ -25,7 +25,7 @@ interface Service {
 
 const emptyForm: Service = { title: "", name: "", logo: "", link: "", sortOrder: 0, isActive: true, type: "service" };
 
-export default function AdminServicesPage() {
+export function ServicesSection() {
   const [services, setServices] = useState<Service[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
@@ -128,7 +128,7 @@ export default function AdminServicesPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Toast */}
       {toast && (
         <div className={`fixed top-4 right-4 z-[100] flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-sm font-medium animate-in slide-in-from-top-2 ${
@@ -139,15 +139,9 @@ export default function AdminServicesPage() {
         </div>
       )}
 
-      {/* Page header */}
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div>
-            <h1 className="text-xl font-bold text-gray-900">BPS Services</h1>
-            <p className="text-sm text-gray-500">Kelola layanan digital BPS yang tampil di beranda</p>
-          </div>
-        </div>
-        <Button onClick={() => openDialog()} className="gap-2 bg-[#D83F3F] hover:bg-[#c03535] text-white shrink-0">
+      {/* Action bar */}
+      <div className="flex justify-end">
+        <Button onClick={() => openDialog()} className="gap-2 bg-[#D83F3F] hover:bg-[#c03535] text-white">
           <Plus className="w-4 h-4" /> Tambah
         </Button>
       </div>
