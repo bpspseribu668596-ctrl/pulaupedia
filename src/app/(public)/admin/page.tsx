@@ -89,18 +89,6 @@ export default function AdminDashboard() {
         </div>
       </div>
 
-      {/* Info footer */}
-      <div className="rounded-xl border border-gray-100 bg-white p-4 flex items-start gap-3">
-        <div className="w-8 h-8 rounded-lg bg-[#D83F3F]/10 flex items-center justify-center shrink-0">
-          <Settings className="w-4 h-4 text-[#D83F3F]" />
-        </div>
-        <div>
-          <p className="text-sm font-semibold text-gray-800">Pulau Pedia Admin CMS</p>
-          <p className="text-xs text-gray-500 mt-0.5">
-            BPS Kabupaten Kepulauan Seribu — Sistem Manajemen Konten Portal Informasi
-          </p>
-        </div>
-      </div>
     </div>
   );
 }

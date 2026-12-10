@@ -57,6 +57,7 @@ export function AdminSidebar() {
         fixed top-0 left-0 z-30 h-screen flex flex-col bg-white border-r border-gray-200
         transition-all duration-300 ease-in-out
         ${open ? "w-56" : "w-14"}
+        ${open ? "translate-x-0" : "-translate-x-full md:translate-x-0"}
       `}
     >
       {/* Brand */}
@@ -101,9 +102,7 @@ export function AdminSidebar() {
                 }
               `}
             >
-              <Icon
-                className={`h-4 w-4 shrink-0 ${isActive ? "text-[#D83F3F]" : "text-gray-400"}`}
-              />
+              <Icon className={`h-4 w-4 shrink-0 ${isActive ? "text-[#D83F3F]" : "text-gray-400"}`} />
               {open && <span className="truncate">{item.title}</span>}
             </Link>
           );
@@ -138,7 +137,6 @@ export function AdminSidebar() {
             )}
           </button>
 
-          {/* User dropdown */}
           {userMenuOpen && (
             <div className={`absolute bottom-full mb-1 bg-white border border-gray-200 rounded-xl shadow-lg overflow-hidden z-50 ${open ? "left-0 right-0" : "left-0 w-44"}`}>
               <div className="px-3 py-2 border-b border-gray-100">

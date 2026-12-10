@@ -278,55 +278,51 @@ export default function AdminPortalItemsPage({
       )}
 
       {/* ── Hero Header ─────────────────────────────────────────── */}
-      <header className="relative h-[40vh] min-h-[240px] flex items-center border-b-4 border-[#D83F3F] overflow-hidden shrink-0">
+      <header className="relative flex flex-col border-b-4 border-[#D83F3F] overflow-hidden shrink-0">
         <div className="absolute inset-0 bg-[#333333]" />
         <div
           className="absolute inset-0 pointer-events-none opacity-[0.06]"
           style={{ backgroundImage: "radial-gradient(circle, white 1px, transparent 1px)", backgroundSize: "20px 20px" }}
         />
 
-        {/* Breadcrumb + admin badge */}
-        <div className="absolute top-4 left-6 md:left-8 z-20 flex items-center gap-3">
+        {/* Top bar: breadcrumb kiri + admin badge kanan */}
+        <div className="relative z-20 flex items-center justify-between gap-2 px-4 md:px-8 pt-4 pb-0">
           <Link
             href="/admin/landing-page#section-main-portal"
-            className="flex items-center gap-1 text-white/60 hover:text-white text-xs transition-colors"
+            className="flex items-center gap-1 text-white/60 hover:text-white text-xs transition-colors shrink-0"
           >
-            <ChevronLeft className="w-3.5 h-3.5" /> Landing Page
+            <ChevronLeft className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Landing Page /</span>
+            <span className="sm:hidden">Kembali</span>
           </Link>
-          <span className="text-white/30 text-xs">/</span>
-          <span className="text-white/80 text-xs font-medium truncate max-w-[140px]">
+          <span className="text-white/70 text-xs font-medium truncate max-w-[120px] sm:max-w-xs">
             {isLoading ? "..." : (portal?.name ?? portalSlug)}
           </span>
-        </div>
-
-        {/* Admin mode badge — pojok kanan atas */}
-        <div className="absolute top-4 right-6 md:right-8 z-20">
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-bold text-[#D83F3F] bg-[#D83F3F]/15 border border-[#D83F3F]/30 px-2 py-0.5 rounded-full uppercase tracking-wider">
-            <Settings className="w-3 h-3" /> Mode Admin
+          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#D83F3F] bg-[#D83F3F]/15 border border-[#D83F3F]/30 px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0">
+            <Settings className="w-3 h-3" />
+            <span className="hidden sm:inline">Mode Admin</span>
           </span>
         </div>
 
         {/* Content */}
-        <div className="relative z-10 w-full px-6 md:px-8 pt-12 pb-10">
+        <div className="relative z-10 w-full px-4 md:px-8 pt-6 pb-4">
           <div className={`text-center transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
-            {/* Portal icon */}
             {!isLoading && portal && (
               <div className="flex justify-center mb-3">
-                <div className="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center">
-                  <PortalIcon className="w-7 h-7 text-white/80" />
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center">
+                  <PortalIcon className="w-6 h-6 sm:w-7 sm:h-7 text-white/80" />
                 </div>
               </div>
             )}
-            <h1 className="text-white text-3xl sm:text-5xl md:text-6xl font-bold tracking-wide drop-shadow-2xl mb-3 break-words">
+            <h1 className="text-white text-2xl sm:text-4xl md:text-5xl font-bold tracking-wide drop-shadow-2xl mb-2 break-words px-2">
               {isLoading
-                ? <span className="inline-block h-12 w-64 bg-white/20 rounded-lg animate-pulse" />
+                ? <span className="inline-block h-10 w-48 bg-white/20 rounded-lg animate-pulse" />
                 : portal?.name.toUpperCase()
               }
             </h1>
-            <p className="text-white/80 text-sm sm:text-base max-w-xl mx-auto drop-shadow-lg px-2">
+            <p className="text-white/80 text-sm max-w-xl mx-auto drop-shadow-lg px-4">
               {isLoading ? "" : portal?.description}
             </p>
-            {/* Link ke halaman publik */}
             {!isLoading && portal && (
               <a
                 href={portal.href}
@@ -338,25 +334,25 @@ export default function AdminPortalItemsPage({
               </a>
             )}
           </div>
+        </div>
 
-          {/* Tambah Item — tengah kanan, sejajar dengan konten */}
+        {/* Tambah Item + scroll — baris bawah hero */}
+        <div className="relative z-10 flex items-center justify-between px-4 md:px-8 pb-4 pt-2 gap-3">
+          <button
+            onClick={scrollToContent}
+            className="animate-bounce cursor-pointer hover:scale-110 transition-transform"
+          >
+            <ChevronDown className="text-white w-6 h-6 drop-shadow-lg" />
+          </button>
           {!isLoading && (
             <button
               onClick={openAdd}
-              className="absolute top-1/2 right-6 md:right-8 -translate-y-1/2 z-20 shrink-0 flex items-center gap-1.5 h-10 px-5 rounded-xl bg-[#D83F3F] hover:bg-[#c03535] text-white text-sm font-semibold transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#D83F3F] hover:bg-[#c03535] text-white text-sm font-semibold transition-colors cursor-pointer shrink-0"
             >
               <Plus className="w-4 h-4" /> Tambah Item
             </button>
           )}
         </div>
-
-        {/* Scroll down arrow */}
-        <button
-          onClick={scrollToContent}
-          className="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 animate-bounce cursor-pointer hover:scale-110 transition-transform"
-        >
-          <ChevronDown className="text-white w-7 h-7 drop-shadow-lg" />
-        </button>
       </header>
 
       {/* ── Stats Bar ───────────────────────────────────────────── */}

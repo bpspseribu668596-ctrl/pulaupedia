@@ -228,52 +228,55 @@ export default function AdminItemDocumentsPage({
       )}
 
       {/* ── Hero Header ─────────────────────────────────────────── */}
-      <header className="relative h-[40vh] min-h-[240px] flex items-center border-b-4 border-[#D83F3F] overflow-hidden shrink-0">
+      <header className="relative flex flex-col border-b-4 border-[#D83F3F] overflow-hidden shrink-0">
         <div className="absolute inset-0 bg-[#333333]" />
         <div
           className="absolute inset-0 pointer-events-none opacity-[0.06]"
           style={{ backgroundImage: "radial-gradient(circle, white 1px, transparent 1px)", backgroundSize: "20px 20px" }}
         />
 
-        {/* Breadcrumb 3 level */}
-        <div className="absolute top-4 left-6 md:left-8 z-20 flex items-center gap-1.5 flex-wrap">
-          <Link href="/admin/landing-page#section-main-portal" className="text-white/50 hover:text-white text-xs transition-colors">
-            Landing Page
-          </Link>
-          <span className="text-white/30 text-xs">/</span>
-          <Link href={`/admin/main-portal/${portalSlug}`} className="text-white/50 hover:text-white text-xs transition-colors truncate max-w-[100px]">
-            {isLoading ? "..." : (portal?.name ?? portalSlug)}
-          </Link>
-          <span className="text-white/30 text-xs">/</span>
-          <span className="text-white/80 text-xs font-medium truncate max-w-[120px]">
-            {isLoading ? "..." : (item?.name ?? itemSlug)}
-          </span>
-        </div>
-
-        {/* Admin mode badge — pojok kanan atas */}
-        <div className="absolute top-4 right-6 md:right-8 z-20">
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-bold text-[#D83F3F] bg-[#D83F3F]/15 border border-[#D83F3F]/30 px-2 py-0.5 rounded-full uppercase tracking-wider">
-            <Settings className="w-3 h-3" /> Mode Admin
+        {/* Top bar: breadcrumb kiri + admin badge kanan */}
+        <div className="relative z-20 flex items-center justify-between gap-2 px-4 md:px-8 pt-4">
+          {/* Breadcrumb — desktop penuh, mobile ringkas */}
+          <div className="flex items-center gap-1 text-xs min-w-0">
+            <Link href="/admin/landing-page#section-main-portal" className="text-white/50 hover:text-white transition-colors hidden sm:inline shrink-0">
+              Landing Page
+            </Link>
+            <span className="text-white/30 hidden sm:inline">/</span>
+            <Link href={`/admin/main-portal/${portalSlug}`} className="flex items-center gap-1 text-white/50 hover:text-white transition-colors shrink-0">
+              <ChevronLeft className="w-3.5 h-3.5 sm:hidden" />
+              <span className="truncate max-w-[80px] sm:max-w-[120px]">
+                {isLoading ? "..." : (portal?.name ?? portalSlug)}
+              </span>
+            </Link>
+            <span className="text-white/30">/</span>
+            <span className="text-white/80 font-medium truncate max-w-[80px] sm:max-w-[140px]">
+              {isLoading ? "..." : (item?.name ?? itemSlug)}
+            </span>
+          </div>
+          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#D83F3F] bg-[#D83F3F]/15 border border-[#D83F3F]/30 px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0">
+            <Settings className="w-3 h-3" />
+            <span className="hidden sm:inline">Mode Admin</span>
           </span>
         </div>
 
         {/* Content */}
-        <div className="relative z-10 w-full px-6 md:px-8 pt-12 pb-10">
+        <div className="relative z-10 w-full px-4 md:px-8 pt-6 pb-4">
           <div className={`text-center transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
             {!isLoading && (
               <div className="flex justify-center mb-3">
-                <div className="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center">
-                  <ItemIcon className="w-7 h-7 text-white/80" />
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center">
+                  <ItemIcon className="w-6 h-6 sm:w-7 sm:h-7 text-white/80" />
                 </div>
               </div>
             )}
-            <h1 className="text-white text-3xl sm:text-5xl md:text-6xl font-bold tracking-wide drop-shadow-2xl mb-3 break-words">
+            <h1 className="text-white text-2xl sm:text-4xl md:text-5xl font-bold tracking-wide drop-shadow-2xl mb-2 break-words px-2">
               {isLoading
-                ? <span className="inline-block h-12 w-64 bg-white/20 rounded-lg animate-pulse" />
+                ? <span className="inline-block h-10 w-48 bg-white/20 rounded-lg animate-pulse" />
                 : item?.name.toUpperCase()
               }
             </h1>
-            <p className="text-white/80 text-sm sm:text-base max-w-xl mx-auto drop-shadow-lg px-2">
+            <p className="text-white/80 text-sm max-w-xl mx-auto drop-shadow-lg px-4">
               {isLoading ? "" : item?.description}
             </p>
             {!isLoading && item && (
@@ -287,24 +290,25 @@ export default function AdminItemDocumentsPage({
               </a>
             )}
           </div>
+        </div>
 
-          {/* Tambah Dokumen — tengah kanan, sejajar dengan konten */}
+        {/* Tambah Dokumen + scroll — baris bawah hero */}
+        <div className="relative z-10 flex items-center justify-between px-4 md:px-8 pb-4 pt-2 gap-3">
+          <button
+            onClick={() => document.getElementById("docs-section")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+            className="animate-bounce cursor-pointer hover:scale-110 transition-transform"
+          >
+            <ChevronDown className="text-white w-6 h-6 drop-shadow-lg" />
+          </button>
           {!isLoading && (
             <button
               onClick={() => setShowAddDocDialog(true)}
-              className="absolute top-1/2 right-6 md:right-8 -translate-y-1/2 z-20 shrink-0 flex items-center gap-1.5 h-10 px-5 rounded-xl bg-[#D83F3F] hover:bg-[#c03535] text-white text-sm font-semibold transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#D83F3F] hover:bg-[#c03535] text-white text-sm font-semibold transition-colors cursor-pointer shrink-0"
             >
               <Plus className="w-4 h-4" /> Tambah Dokumen
             </button>
           )}
         </div>
-
-        <button
-          onClick={() => document.getElementById("docs-section")?.scrollIntoView({ behavior: "smooth", block: "start" })}
-          className="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 animate-bounce cursor-pointer hover:scale-110 transition-transform"
-        >
-          <ChevronDown className="text-white w-7 h-7 drop-shadow-lg" />
-        </button>
       </header>
 
       {/* ── Stats Bar ───────────────────────────────────────────── */}
