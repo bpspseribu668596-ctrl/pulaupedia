@@ -1,11 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import {
   Bell,
   Layout,
   ArrowRight,
   Settings,
+  Database,
+  Download,
+  CheckCircle,
+  AlertCircle,
 } from "lucide-react";
 
 const menuItems = [
@@ -24,6 +29,37 @@ const menuItems = [
 ];
 
 export default function AdminDashboard() {
+  const [backupState, setBackupState] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [backupError, setBackupError] = useState<string | null>(null);
+
+  const handleBackup = async () => {
+    setBackupState("loading");
+    setBackupError(null);
+    try {
+      const res = await fetch("/api/admin/backup");
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || "Backup gagal");
+      }
+      // Trigger download
+      const blob = await res.blob();
+      const disposition = res.headers.get("Content-Disposition") ?? "";
+      const match = disposition.match(/filename="(.+?)"/);
+      const filename = match?.[1] ?? "backup.sql";
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+      setBackupState("success");
+      setTimeout(() => setBackupState("idle"), 4000);
+    } catch (err) {
+      setBackupError(err instanceof Error ? err.message : "Backup gagal");
+      setBackupState("error");
+      setTimeout(() => setBackupState("idle"), 5000);
+    }
+  };
   return (
     <div className="space-y-8">
       {/* Page header */}
@@ -86,6 +122,61 @@ export default function AdminDashboard() {
               </Link>
             );
           })}
+        </div>
+      </div>
+
+      {/* Backup section */}
+      <div>
+        <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">
+          Utilitas
+        </h2>
+        <div className="bg-white rounded-2xl border border-gray-100 p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+          <div className="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center shrink-0">
+            <Database className="w-5 h-5 text-blue-600" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <h3 className="font-semibold text-gray-900 mb-0.5">Backup Database</h3>
+            <p className="text-xs text-gray-500 leading-relaxed">
+              Unduh dump SQL seluruh database sebagai file cadangan. Simpan di tempat aman.
+            </p>
+            {backupState === "error" && backupError && (
+              <p className="mt-1.5 flex items-center gap-1.5 text-xs text-red-600">
+                <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                {backupError}
+              </p>
+            )}
+            {backupState === "success" && (
+              <p className="mt-1.5 flex items-center gap-1.5 text-xs text-green-600">
+                <CheckCircle className="w-3.5 h-3.5 shrink-0" />
+                Backup berhasil diunduh.
+              </p>
+            )}
+          </div>
+          <button
+            onClick={handleBackup}
+            disabled={backupState === "loading"}
+            className="
+              shrink-0 inline-flex items-center gap-2 rounded-xl px-4 py-2.5
+              text-sm font-semibold transition-all duration-150
+              bg-blue-600 text-white hover:bg-blue-700 active:scale-95
+              disabled:opacity-60 disabled:cursor-not-allowed disabled:active:scale-100
+            "
+          >
+            {backupState === "loading" ? (
+              <>
+                <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4l3-3-3-3v4a8 8 0 100 16v-4l-3 3 3 3v-4a8 8 0 01-8-8z" />
+                </svg>
+                Memproses...
+              </>
+            ) : (
+              <>
+                <Download className="w-4 h-4" />
+                Backup Sekarang
+              </>
+            )}
+          </button>
         </div>
       </div>
 

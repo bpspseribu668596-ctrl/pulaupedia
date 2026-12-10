@@ -2,13 +2,14 @@ services:
   db:
     image: postgres:17-alpine
     container_name: pulped-db
+    env_file: .env.docker
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD di .env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD di .env.docker}
       POSTGRES_DB: pulped
     volumes:
       - pgdata:/var/lib/postgresql/data
-      # Dump bersih (tanpa role Supabase) — hanya dijalankan saat volume masih kosong
+      # Dump bersih — hanya dijalankan saat volume masih kosong
       - ./database/docker-init/pulped_init.sql:/docker-entrypoint-initdb.d/02-pulped.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d pulped"]
@@ -16,23 +17,19 @@ services:
       timeout: 5s
       retries: 12
     restart: unless-stopped
-    # Port 5432 sengaja TIDAK dipublish ke LAN — hanya internal.
+    # Port 5432 sengaja TIDAK dipublish ke LAN — hanya internal
 
   app:
     build: .
     container_name: pulped-app
+    env_file: .env.docker
     depends_on:
       db:
         condition: service_healthy
     environment:
       DATABASE_URL: postgresql://postgres:${DB_PASSWORD}@db:5432/pulped
-      # Postgres container tanpa TLS; matikan SSL pg
       DB_SSL: "false"
-      # Akses LAN via http:// — cookie tidak boleh Secure
       COOKIE_SECURE: "false"
-      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:-}
-      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY:-}
-      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET:-}
     ports:
       - "3101:3000"
     restart: unless-stopped
